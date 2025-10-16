@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="theme-color" content="#18130F">
+    <!-- Force browser to reload -->
+    <title>Книга о Тебе - Узнай свой биологический возраст</title>
+
+    <!-- Preload critical images -->
+    <link rel="preload" as="image" href="https://storage.daniillepekhin.com/Regina/bioageapp/newimage/6068d51bdd6d2947f66ac825fb9ccbdfd4773e56.png">
+    <link rel="preload" as="image" href="https://storage.daniillepekhin.com/Regina/bioageapp/newimage/0256ce3539ce25a09e4e44a12f30b9e7f29b5acb.png">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="styles.css?v=1760615033">
+</head>
+<body>
+    <div class="book-app">
+
+        <!-- Birthday Screen - KEEP AS IS (Already Perfect) -->
+        <section id="birthday-screen" class="page active">
+            <div class="page-content">
+                <h1 class="book-title">Книга <span class="highlight">о тебе</span></h1>
+                <p class="book-subtitle"><strong>Узнай свою историю</strong> через 12 глав</p>
+
+                <div class="birthday-section">
+                    <div class="birthday-form">
+                        <h2>Введи дату<br>своего рождения</h2>
+                        <p class="hint">Это поможет раскрыть тайны твоей даты рождения</p>
+
+                        <!-- Hidden input for keyboard -->
+                        <input type="tel"
+                               id="date-input"
+                               class="hidden-date-input"
+                               inputmode="numeric"
+                               pattern="[0-9]*"
+                               maxlength="8"
+                               placeholder="ДДММГГГГ"
+                               autocomplete="off">
+
+                        <div class="date-picker-drums" id="drums-container">
+                            <div class="drum-container">
+                                <div class="drum" id="day1" data-index="0">1</div>
+                            </div>
+                            <div class="drum-container">
+                                <div class="drum" id="day2" data-index="1">1</div>
+                            </div>
+                            <div class="drum-container">
+                                <div class="drum" id="month1" data-index="2">1</div>
+                            </div>
+                            <div class="drum-container">
+                                <div class="drum" id="month2" data-index="3">1</div>
+                            </div>
+                            <div class="drum-container">
+                                <div class="drum" id="year1" data-index="4">1</div>
+                            </div>
+                            <div class="drum-container">
+                                <div class="drum" id="year2" data-index="5">1</div>
+                            </div>
+                            <div class="drum-container">
+                                <div class="drum" id="year3" data-index="6">1</div>
+                            </div>
+                            <div class="drum-container">
+                                <div class="drum" id="year4" data-index="7">1</div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Calendar Picker -->
+                        <div class="custom-calendar" id="customCalendar">
+                            <div class="calendar-selectors">
+                                <select class="calendar-select" id="daySelect"></select>
+                                <select class="calendar-select" id="monthSelect"></select>
+                                <select class="calendar-select" id="yearSelect"></select>
+                            </div>
+                            <button class="calendar-confirm-btn" onclick="confirmDate()">Выбрать</button>
+                        </div>
+
+                        <button class="next-btn" onclick="startJourney()">открыть книгу</button>
+
+                        <!-- Book Decoration -->
+                        <div class="book-decoration">
+                            <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage/6068d51bdd6d2947f66ac825fb9ccbdfd4773e56.png" alt="">
+                        </div>
+                    </div>
+
+                    <!-- Candles -->
+                    <div class="candle candle-1">
+                        <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage/0256ce3539ce25a09e4e44a12f30b9e7f29b5acb.png" alt="">
+                    </div>
+                    <div class="candle candle-2">
+                        <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage/0256ce3539ce25a09e4e44a12f30b9e7f29b5acb.png" alt="">
+                    </div>
+                    <div class="candle candle-3">
+                        <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage/0256ce3539ce25a09e4e44a12f30b9e7f29b5acb.png" alt="">
+                    </div>
+                    <div class="candle candle-4">
+                        <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage/0256ce3539ce25a09e4e44a12f30b9e7f29b5acb.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Intro Video Screen -->
+        <section id="intro-screen" class="page">
+            <div class="intro-wrapper">
+                <!-- Background -->
+                <div class="intro-bg"></div>
+
+                <!-- Video -->
+                <div class="intro-video-container">
+                    <video id="introVideo" class="intro-video" autoplay muted playsinline preload="metadata">
+                        <source src="https://storage.daniillepekhin.com/Regina/bioageapp/video_do_roadmap_smaller.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <!-- Story Text Box -->
+                <div class="intro-story-box">
+                    <p class="intro-story-text">
+                        Жила-была девочка. Каждый день ей давали сосуд с энергией — ровно столько, чтобы прожить день счастливо. Но когда она спешила и брала слишком много, сосуд пустел, и ей приходилось брать энергию в долг. А долг всегда нужно возвращать…
+                    </p>
+                    <p class="intro-question">
+                        Хочешь узнать, сколько энергии осталось у тебя?
+                    </p>
+                </div>
+
+                <!-- Button -->
+                <button class="intro-button" onclick="openRoadmap()">
+                    <span>Да, пройти тест</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- NEW: Roadmap Screen - COMPLETELY REBUILT FROM FIGMA -->
+        <section id="roadmap-screen" class="page">
+            <div class="roadmap-wrapper">
+                <!-- Paper Background Texture -->
+                <div class="paper-background">
+                    <!-- Repeating paper sections from top to bottom -->
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-1">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-2">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-3">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-4">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-5">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-6">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-7">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-8">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-9">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/paper.png" alt="" class="paper-layer paper-body paper-body-10">
+                </div>
+
+                <div class="roadmap-content">
+                    <!-- Header -->
+                    <div class="roadmap-header">
+                        <h1 class="roadmap-title">Карта твоего<br>путешествия</h1>
+                        <p class="roadmap-subtitle">Открой каждую главу <strong>своей истории</strong></p>
+                    </div>
+
+                    <!-- Road Path with Chapters -->
+                    <div class="roadmap-path">
+                        <!-- SVG Road Path -->
+                        <svg class="road-svg" viewBox="0 0 350 1500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M175 0 C100 100, 100 200, 175 300 C250 400, 250 500, 175 600 C100 700, 100 800, 175 900 C250 1000, 250 1100, 175 1200 C100 1300, 100 1400, 175 1500"
+                                  stroke="rgba(112, 82, 62, 0.3)"
+                                  stroke-width="3"
+                                  stroke-dasharray="10 5"
+                                  fill="none"/>
+                        </svg>
+
+                        <!-- Chapter Buttons -->
+                        <div class="chapters-map">
+                            <button class="chapter-item chapter-left" data-chapter="1" onclick="openChapter(1)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 1</span>
+                            </button>
+
+                            <button class="chapter-item chapter-right locked" data-chapter="2" onclick="openChapter(2)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 2</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-left locked" data-chapter="3" onclick="openChapter(3)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 3</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-right locked" data-chapter="4" onclick="openChapter(4)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 4</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-left locked" data-chapter="5" onclick="openChapter(5)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 5</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-right locked" data-chapter="6" onclick="openChapter(6)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 6</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-left locked" data-chapter="7" onclick="openChapter(7)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 7</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-right locked" data-chapter="8" onclick="openChapter(8)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 8</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-left locked" data-chapter="9" onclick="openChapter(9)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 9</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-right locked" data-chapter="10" onclick="openChapter(10)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 10</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-left locked" data-chapter="11" onclick="openChapter(11)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 11</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+
+                            <button class="chapter-item chapter-right locked" data-chapter="12" onclick="openChapter(12)">
+                                <img src="assets/8246ffc8f92f69a304bcad41beedd9264b0bae87.png" alt="" class="chapter-bg">
+                                <span class="chapter-text">ГЛАВА 12</span>
+                                <div class="lock-icon">🔒</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Chapter Question Screen - REBUILT FROM FIGMA -->
+        <section id="chapter-screen" class="page">
+            <div class="chapter-wrapper">
+                <!-- Background with image and effects -->
+                <div class="chapter-bg-container">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/answer_1.png" alt="" class="chapter-bg-image">
+                    <div class="chapter-orb"></div>
+                    <div class="chapter-line"></div>
+                    <div class="chapter-gradient-bottom"></div>
+                </div>
+
+                <!-- Header Buttons -->
+                <div class="chapter-header">
+                    <button class="chapter-number-btn" id="chapterNumBtn">ГЛАВА 1</button>
+                    <button class="back-btn" onclick="backToRoadmap()">НАЗАД</button>
+                </div>
+
+                <!-- Video Container -->
+                <div class="video-container">
+                    <video id="chapterVideo" class="chapter-video" autoplay muted loop playsinline preload="metadata">
+                        <!-- Video source will be set dynamically -->
+                    </video>
+                </div>
+
+                <!-- Question Block -->
+                <div class="question-container">
+                    <h2 class="question-title" id="questionText">Какое твоё утро чаще всего?</h2>
+
+                    <!-- Answer Options -->
+                    <div class="answers-container" id="answersContainer">
+                        <!-- Answers will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Biological Age Result Screen - REBUILT FROM FIGMA -->
+        <section id="bioage-result-screen" class="page">
+            <div class="result-wrapper bioage-wrapper">
+                <div class="result-bg"></div>
+
+                <!-- Video -->
+                <div class="results-video-container">
+                    <video id="resultsVideo" class="results-video" autoplay muted loop playsinline preload="metadata">
+                        <!-- Video source will be set dynamically -->
+                    </video>
+                </div>
+
+                <!-- Age Comparison -->
+                <div class="age-comparison">
+                    <div class="age-box calendar-age-box">
+                        <span class="age-label">Календарный<br>возраст</span>
+                        <span class="age-number" id="calendarAgeDisplay">33</span>
+                    </div>
+
+                    <div class="age-box bio-age-box">
+                        <span class="age-label">Биологический<br>возраст</span>
+                        <span class="age-number bio-number" id="bioAgeDisplay">33</span>
+                    </div>
+                </div>
+
+                <!-- Result Text on Paper Scroll -->
+                <div class="result-paper-scroll">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/mztksI98JhUgaCvWGhv2JWXTjIna3RLCTyuzYqRC-no-bg 5.png" alt="" class="paper-scroll-top">
+                    <div class="paper-scroll-content">
+                        <div class="decorative-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <p class="result-description" id="bioAgeDescription">
+                            Твоё тело уже старше календаря на 5–7 лет.
+                        </p>
+                    </div>
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/mztksI98JhUgaCvWGhv2JWXTjIna3RLCTyuzYqRC-no-bg 5.png" alt="" class="paper-scroll-bottom">
+                </div>
+
+                <!-- Next Button -->
+                <button class="red-button" onclick="showNumerology()">
+                    <span>ДАЛЕЕ</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 10H15M15 10L10 5M15 10L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- NEW: Numerology Result Screen - REBUILT FROM FIGMA -->
+        <section id="numerology-screen" class="page">
+            <div class="result-wrapper numerology-wrapper">
+                <!-- Background Image -->
+                <div class="numerology-bg"></div>
+
+                <!-- Title -->
+                <h1 class="numerology-title">
+                    <span class="title-white">Твоя</span><br><span class="title-gold">дата рождения</span>
+                </h1>
+
+                <!-- Video Container -->
+                <div class="numerology-video-container">
+                    <video id="numerologyVideo" class="numerology-video" autoplay muted loop playsinline preload="metadata">
+                        <!-- Video source will be set dynamically -->
+                    </video>
+                </div>
+
+                <!-- Numerology Number on Red Circle -->
+                <div class="numerology-number-container">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/cifra_numer.png" alt="" class="numerology-circle-bg">
+                    <div class="numerology-number" id="numerologyNumberDisplay">5</div>
+                </div>
+
+                <!-- Description Text -->
+                <div class="numerology-description">
+                    <p id="numerologyDescriptionText">
+                        Искатель. Ты любишь свободу, перемены и драйв...
+                    </p>
+                </div>
+
+                <!-- Question Button -->
+                <button class="red-button" onclick="showSolution()">УЗНАТЬ РЕШЕНИЕ</button>
+            </div>
+        </section>
+
+        <!-- NEW: Solution/Tool Screen -->
+        <section id="tool-screen" class="page">
+            <div class="tool-wrapper">
+                <!-- Background -->
+                <div class="tool-bg"></div>
+
+                <!-- Content -->
+                <div class="tool-content">
+                    <!-- Main Title -->
+                    <h1 class="tool-title">У нас есть решение</h1>
+
+                    <!-- Subtitle Badge -->
+                    <div class="tool-subtitle-badge">
+                        <span>Клуб + приложение «KOD» — твои помощники на уровне тела, разума и состояния</span>
+                    </div>
+
+                    <!-- Features List -->
+                    <div class="tool-features">
+                        <!-- Feature 1 -->
+                        <div class="tool-feature">
+                            <div class="tool-feature-image">
+                                <img src="https://storage.daniillepekhin.com/Regina/bioageapp/tool_1.png" alt="">
+                            </div>
+                            <p class="tool-feature-text">
+                                Приложение показывает твой «энергетический код» и даёт план восстановления, помогает снижать уровень кортизола, замедлять биологическое старение и возвращать тело в ресурс
+                            </p>
+                        </div>
+
+                        <!-- Feature 2 -->
+                        <div class="tool-feature">
+                            <div class="tool-feature-image">
+                                <img src="https://storage.daniillepekhin.com/Regina/bioageapp/tool_2.png" alt="">
+                            </div>
+                            <p class="tool-feature-text">
+                                Регулярные эфиры от экспертов по психологии, телесным практикам и осознанности,
+                            </p>
+                        </div>
+
+                        <!-- Feature 3 -->
+                        <div class="tool-feature">
+                            <div class="tool-feature-image">
+                                <img src="https://storage.daniillepekhin.com/Regina/bioageapp/tool_3.png" alt="">
+                            </div>
+                            <p class="tool-feature-text">
+                                Встречи участников по городам — поддержка, вдохновение и новые друзья.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action Box -->
+                    <div class="tool-cta-box">
+                        <h2 class="tool-cta-title">Это твой личный<br>помощник:</h2>
+                        <p class="tool-cta-text">
+                            он не даст загнать себя в выгорание, напомнит вовремя восстановиться и покажет, где уходят силы.
+                        </p>
+                    </div>
+
+                    <!-- Offer Text -->
+                    <p class="tool-offer">
+                        Оформи пробный период и пользуйся<br>всем функционалом приложения и клуба
+                    </p>
+
+                    <!-- Price -->
+                    <p class="tool-price">7 ДНЕЙ ВСЕГО ЗА 1 РУБЛЬ!</p>
+
+                    <!-- Buttons -->
+                    <button class="red-button" onclick="startTrial()">ОФОРМИТЬ</button>
+                    <button class="secondary-button" onclick="orderTool()">УЗНАТЬ ПОДРОБНЕЕ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Sales Screen - REBUILT FROM FIGMA -->
+        <section id="sales-screen" class="page">
+            <div class="result-wrapper sales-wrapper">
+                <!-- Red Background -->
+                <div class="sales-bg"></div>
+
+                <!-- Title -->
+                <h1 class="sales-title">Решение найдено</h1>
+
+                <!-- Red rectangle background for video -->
+                <div class="red-video-bg">
+                    <!-- Video Placeholder -->
+                    <div class="sales-video-container">
+                        <video id="salesVideo" class="sales-video" autoplay muted loop playsinline preload="metadata">
+                            <!-- Video source will be set dynamically -->
+                        </video>
+                    </div>
+                </div>
+
+                <!-- Product Image - Ring Box -->
+                <div class="product-container">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/кольцо.png" alt="Умное кольцо КОД" class="product-image">
+                </div>
+
+                <!-- Product Title -->
+                <h2 class="product-title"><span class="gold-text">Умное кольцо КОД</span> — твой<br>проводник к энергии</h2>
+
+                <!-- Benefits List -->
+                <div class="benefits-container">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">◆</span>
+                        <span class="benefit-text">Отслеживает биологический<br>возраст в реальном времени</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">◆</span>
+                        <span class="benefit-text">Анализирует качество сна<br>и восстановления</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">◆</span>
+                        <span class="benefit-text">Измеряет уровень энергии<br>и готовности организма</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">◆</span>
+                        <span class="benefit-text">Даёт персональные<br>рекомендации для улучшения</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">◆</span>
+                        <span class="benefit-text">Помогает вернуть молодость<br>организма</span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <p class="sales-description">
+                    Кольцо КОД — это не просто гаджет.<br><strong class="gold-text">Это твой личный коуч здоровья, который<br>поможет снизить биологический возраст</strong><br>и наполнить жизнь энергией.
+                </p>
+
+                <!-- Order Button -->
+                <button class="red-button order-btn" onclick="orderRing()">ЗАКАЗАТЬ КОЛЬЦО КОД</button>
+            </div>
+        </section>
+
+        <!-- Premium Offer Screen -->
+        <section id="premium-screen" class="page">
+            <div class="premium-container">
+                <!-- Badge -->
+                <div class="premium-badge">
+                    <span class="badge-text">САМЫЕ ВАЖНЫЕ РАСЧЕТЫ</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="premium-title"><span class="title-white">за</span> 1 рубль</h1>
+
+                <!-- Subtitle -->
+                <p class="premium-subtitle">А если я скажу, что за 1 рубль ты сможешь получить ответы на самые важные вопросы о себе?</p>
+
+                <!-- Section Heading -->
+                <h2 class="premium-heading">В НАШЕМ ПРИЛОЖЕНИИ ТЫ ОТКРЫВАЕШЬ:</h2>
+
+                <!-- Benefits List -->
+                <div class="premium-benefits">
+                    <!-- Benefit 01 -->
+                    <div class="premium-benefit-card">
+                        <div class="benefit-number">01</div>
+                        <div class="benefit-content">
+                            <p class="benefit-text">Личный цифровой расчёт — о твоих талантах, энергии и предназначении.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 02 -->
+                    <div class="premium-benefit-card">
+                        <div class="benefit-number">02</div>
+                        <div class="benefit-content">
+                            <p class="benefit-text">Подсказки, где твои ресурсы и что мешает двигаться дальше</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 03 -->
+                    <div class="premium-benefit-card">
+                        <div class="benefit-number">03</div>
+                        <div class="benefit-content">
+                            <p class="benefit-text">Индивидуальные прогнозы на день месяц и год</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 04 -->
+                    <div class="premium-benefit-card">
+                        <div class="benefit-number">04</div>
+                        <div class="benefit-content">
+                            <p class="benefit-text">Совместимость с партнёром — чтобы понять, где вы совпадаете, а где нужны точки роста.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 05 -->
+                    <div class="premium-benefit-card">
+                        <div class="benefit-number">05</div>
+                        <div class="benefit-content">
+                            <p class="benefit-text">Подсказки о талантах и потенциале твоих детей — чтобы развивать их с самого начала правильно.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 06 -->
+                    <div class="premium-benefit-card">
+                        <div class="benefit-number">06</div>
+                        <div class="benefit-content">
+                            <p class="benefit-text">Возможность следить за сном, стрессом и энергией (если используешь наше кольцо).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigator Title -->
+                <h2 class="premium-navigator-title">Это твой<br>навигатор</h2>
+
+                <!-- Navigator Subtitle -->
+                <p class="premium-navigator-subtitle">к жизни без хаоса, выгорания и сомнений.</p>
+
+                <!-- Compass Image -->
+                <div class="premium-compass-container">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage_2/6841458b7ed6d43f89e5bb4a0b6784fbaa92ddfd.png" alt="Компас" class="premium-compass">
+                </div>
+
+                <!-- Buttons -->
+                <button class="red-button premium-access-btn" onclick="startTrial()">ПОЛУЧИТЬ ДОСТУП</button>
+                <button class="secondary-button premium-learn-btn" onclick="getPremiumAccess()">УЗНАТЬ ПОДРОБНЕЕ</button>
+            </div>
+        </section>
+
+        <!-- KOD Space Screen (32-124) -->
+        <section id="kod-space-screen" class="page">
+            <div class="kod-space-container">
+                <!-- Main Title -->
+                <h1 class="kod-space-title">КОД — это<br>пространство</h1>
+
+                <!-- Subtitle -->
+                <p class="kod-space-subtitle">где ты возвращаешь себе энергию,<br>баланс и внутреннюю силу</p>
+
+                <!-- App Section -->
+                <div class="kod-app-section">
+                    <h2 class="kod-section-title">ПРИЛОЖЕНИЕ КОД</h2>
+                    <p class="kod-section-text">Каждый месяц помогает тебе приближать самые заветные сферы жизни с помощью осознанных действий. Включает персональные рекомендации, как восстановиться и запланировать следующее.</p>
+
+                    <!-- App Image Card -->
+                    <div class="kod-card-container">
+                        <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage_2/КАРТОЧКА.png" alt="Приложение КОД" class="kod-card-image">
+                    </div>
+                </div>
+
+                <!-- Video Section -->
+                <div class="kod-video-container">
+                    <video class="kod-video" loop playsinline preload="metadata">
+                        <source src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage_2/IMG_4699.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <!-- Club Section -->
+                <div class="kod-club-section">
+                    <h2 class="kod-section-title">СООБЩЕСТВО КОД CLUB—<br>ЭТО МЕСТО СИЛЫ, ГДЕ:</h2>
+
+                    <!-- Benefits List -->
+                    <div class="kod-benefits-list">
+                        <div class="kod-benefit-item">
+                            <span class="kod-bullet">◆</span>
+                            <p class="kod-benefit-text">Проходят живые эфиры с экспертами по телесным практикам, психологии и осознанности</p>
+                        </div>
+
+                        <div class="kod-benefit-item">
+                            <span class="kod-bullet">◆</span>
+                            <p class="kod-benefit-text">Доступны ежемедельные практики восстановления, дыхательные и энергетические техники.</p>
+                        </div>
+
+                        <div class="kod-benefit-item">
+                            <span class="kod-bullet">◆</span>
+                            <p class="kod-benefit-text">Проводят встречи по городам — общение, поддержка, живое знакомство.</p>
+                        </div>
+
+                        <div class="kod-benefit-item">
+                            <span class="kod-bullet">◆</span>
+                            <p class="kod-benefit-text">Участники делятся опытом, вдохновением и результатами</p>
+                        </div>
+                    </div>
+
+                    <!-- Club Image Card -->
+                    <div class="kod-card-container">
+                        <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage_2/КАРТОЧКА1.png" alt="КОД Club" class="kod-card-image">
+                    </div>
+                </div>
+
+                <!-- Bottom Text -->
+                <p class="kod-bottom-text">Здесь ты учишься слышать тело,<br>управлять энергией и жить в ритме,<br>который поддержит именно тебя.</p>
+
+                <!-- Closing Statement -->
+                <p class="kod-closing-text">Если хочешь не просто<br>выживать, а жить в ресурсе —</p>
+
+                <!-- Welcome Title -->
+                <h2 class="kod-welcome-title">ДОБРО ПОЖАЛОВАТЬ В КОД.</h2>
+
+                <!-- Buttons -->
+                <button class="red-button kod-trial-btn" onclick="startTrial()">ОФОРМИТЬ ПРОБНЫЙ<br>ПЕРИОД ЗА 1 РУБЛЬ</button>
+                <button class="secondary-button kod-learn-btn" onclick="goToOctoberClub()">УЗНАТЬ ПОДРОБНЕЕ</button>
+            </div>
+        </section>
+
+        <!-- October Club Screen (32-2) -->
+        <section id="october-club-screen" class="page">
+            <div class="october-container">
+                <!-- Top Badge -->
+                <div class="october-badge">
+                    <span class="october-badge-text">ощути жизнь в новом ритме</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="october-main-title">с клубом КОД</h1>
+
+                <!-- Month Banner -->
+                <div class="october-month-banner">
+                    <div class="october-banner-top">
+                        <span class="october-month-text">ОКТЯБРЬ</span>
+                        <button class="october-new-btn">«Я выбираю новое»</button>
+                    </div>
+                    <p class="october-banner-description">Здесь ты учишься слышать себя, отпускать<br>старое и принимать изменения с лёгкостью.</p>
+                </div>
+
+                <!-- Activities List - Image with all text already on it -->
+                <div class="october-activities-image">
+                    <img src="https://storage.daniillepekhin.com/Regina/bioageapp/newimage_2/Group%201437257371.png" alt="Активности клуба в октябре" class="october-scroll-img">
+                </div>
+
+                <!-- Bottom Text -->
+                <p class="october-bottom-text">Всё это в одном пространстве,<br><span class="october-text-gold">где ты не просто читаешь советы, а живёшь<br>в потоке осознанности.</span></p>
+
+                <!-- CTA Button -->
+                <button class="red-button october-trial-btn" onclick="startTrial()">ОФОРМИТЬ ПРОБНЫЙ ПЕРИОД</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">Пожалуйста, введи дату рождения</div>
+
+    <script src="app.js?v=1760615033"></script>
+</body>
+</html>
